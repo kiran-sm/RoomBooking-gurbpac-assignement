@@ -40,6 +40,10 @@ npm run coverage
 - Email: admin@test.com
 - Password: admin123
 
+## Deployment Link
+
+https://kiran-sm.github.io/RoomBooking-gurbpac-assignement/
+
 ## Features
 
 - Mock authentication with protected routes
