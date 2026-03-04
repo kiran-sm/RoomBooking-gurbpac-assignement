@@ -19,8 +19,8 @@ A frontend room booking application built with React.js, Vite, and Tailwind CSS.
 
 ### Installation
 
-git clone <your-repo-url>
-cd <project-folder>
+git clone https://github.com/kiran-sm/RoomBooking-gurbpac-assignement.git
+cd RoomBooking-gurbpac-assignement
 npm install
 
 ### Run Development Server
