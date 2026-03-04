@@ -1,0 +1,54 @@
+ARCHITECTURE NOTES - Room Booking Dashboard
+============================================
+
+1. STATE MANAGEMENT
+-------------------
+Used React Context API with useState:
+- AuthContext: handles login, logout, current user state
+- BookingContext: handles booking creation and booking list
+
+Why Context API?
+- App is small to mid scale, no need for Redux
+- Avoids prop drilling across pages
+- Simple and built into React, no extra dependencies
+
+2. FOLDER STRUCTURE
+-------------------
+src/
+├── components/ui/   → Reusable base components (Button, Card, Input...)
+├── pages/           → One file per route/page
+├── context/         → Global state (Auth + Booking)
+├── services/        → Mock API logic, data, calculations
+├── hooks/           → Custom hooks (extendable)
+└── tests/           → All test files in one place
+
+3. API FAILURE HANDLING
+-----------------------
+- Every service call is wrapped in try/catch
+- Errors are stored in context state and shown via Alert component
+- Loading states are tracked with boolean flags
+- Users see clear error messages, not raw errors
+
+4. LOADING STATES
+-----------------
+- Spinner component shown during data fetch
+- Buttons show "Loading..." text during async actions
+- Each page handles its own loading state independently
+
+5. SCALING TO 1000+ ROOMS
+--------------------------
+Current approach works for small data sets.
+To scale:
+- Add pagination or infinite scroll on dashboard
+- Add search bar with debounce
+- Add server-side filtering by type, price, capacity
+- Use React.memo on RoomCard to avoid unnecessary re-renders
+- Use useMemo for filtered room list computation
+- Virtualize long lists using react-window or react-virtual
+
+6. PERFORMANCE OPTIMIZATIONS APPLIED
+--------------------------------------
+- Proper key props on all list renders
+- Filter computed from existing state (no extra API call)
+- Availability check runs only on booking confirmation
+- No redundant useEffect dependencies
